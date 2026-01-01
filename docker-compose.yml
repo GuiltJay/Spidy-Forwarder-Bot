@@ -1,0 +1,13 @@
+services:
+  hentai-downloader:
+    container_name: recover
+    build:
+      context: .
+      dockerfile: DockerFile
+    ports:
+      - "8360:6060"       # app port
+    restart: unless-stopped
+    volumes:
+      - ~/.ssh:/root/.ssh:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: "python3 main.py"
